@@ -25,6 +25,6 @@ Open [polars.neale.dev](https://polars.neale.dev/) and pick a glider. Set a ther
 
 ## How it works
 
-Polar data is fetched from the XCSoar source, parsing the struct definitions with regex. A quadratic is fitted through the three measured points using a Cramer's rule regression, and MacCready theory is applied to the fitted curve.
+Polar data is fetched from the XCSoar source by parsing its struct definitions with regex. A quadratic is fitted through the three measured points using a Cramer's rule regression, and MacCready theory is applied to the fitted curve.
 
 {{< iframe src="https://polars.neale.dev/" height="900" >}}

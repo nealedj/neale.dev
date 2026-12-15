@@ -5,7 +5,7 @@ weight: 30
 description: "During TMG training I found myself struggling to memorise the various checklists and mnemonics through repetition alone, so I designed a set of visual reference posters to make them stick. Partly a learning aid, partly an excuse to do something practical with the material."
 ---
 
-## TMG Training Mnemonics
+## TMG training mnemonics
 
 I made these posters during motorglider training to help me remember the checklists and mnemonics. Each one covers a single check.
 
@@ -13,15 +13,15 @@ I made these posters during motorglider training to help me remember the checkli
 
 ![Regular FREDA checks](/img/aviation/FREDA.png)
 
-Checks performed every 15-30 mins whilst in flight
+Checks performed every 15–30 mins whilst in flight
 
-### Poster 2: OBUMPFITCHH Pre-landing checks
+### Poster 2: OBUMPFITCHH pre-landing checks
 
 ![Pre-landing checks](/img/aviation/Pre-landing.png)
 
 Checks performed during downwind leg. There are many variations of these checks. These are the ones I use in a Grob 109.
 
-### Poster 3: FMOST Engine Failure
+### Poster 3: FMOST engine failure
 
 ![Engine Failure](/img/aviation/FMOST.png)
 
