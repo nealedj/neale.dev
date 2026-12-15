@@ -1,14 +1,14 @@
 # neale.dev
 
-Personal portfolio and CV website for David Neale — Chief Architect, AWS/GCP specialist, and gliding enthusiast. Built with Hugo and deployed to GitHub Pages.
+Personal portfolio and CV website for David Neale: Chief Architect, AWS/GCP specialist and glider pilot. Built with Hugo and deployed to GitHub Pages.
 
 **Live site:** [https://neale.dev](https://neale.dev)
 
 ## Tech Stack
 
 - **Generator:** [Hugo Extended](https://gohugo.io/) v0.115.4
-- **Design:** Fully custom — warm paper canvas, white cards, single red accent (no theme dependency)
-- **CSS:** Custom (`static/css/site.css`) — no CSS framework
+- **Design:** Fully custom: warm paper canvas, white cards, single red accent (no theme dependency)
+- **CSS:** Custom (`static/css/site.css`), no CSS framework
 - **Fonts:** Inter and Space Grotesk, self-hosted
 - **Hosting:** GitHub Pages via GitHub Actions
 - **Analytics:** Google Analytics 4

@@ -19,7 +19,7 @@ Open [hand-annotator.neale.dev](https://hand-annotator.neale.dev/) and choose a 
 ## Features
 
 - Left and right hands in palmar and dorsal views, drawn as separate illustrations. Mirroring a palmar view would make it look like the other hand's dorsal view. Every view is labelled in full, for example "RIGHT HAND — PALMAR", because mixing them up is a clinical safety risk.
-- 19 snap points per view: DIP, PIP and MCP on each finger, the thumb IP, MCP and CMC, and four wrist points. They sit over the underlying joint rather than the nearest skin crease. Hold Alt, or turn snapping off, to place a mark freely.
+- 19 snap points per view: DIP, PIP and MCP on each finger, the thumb IP, MCP and CMC, and four wrist points. They sit over the underlying joint, not the nearest skin crease. Hold Alt, or turn snapping off, to place a mark freely.
 - Eight issue types, among them pain, swelling, stiffness, altered sensation and triggering. Each has a letter code and a colour from the Okabe–Ito colour-blind-safe palette, and a mark with several types is drawn as a segmented ring.
 - Notes appear as callouts beside the hand and are placed automatically. You can drag them, and pins let you add a note anywhere on the view.
 - Undo and redo, and full keyboard control: arrow keys move between joints, and marks can be moved, resized and deleted without a mouse.
@@ -39,6 +39,6 @@ Notes can still contain personal information, so nothing leaves the page and not
 
 It's TypeScript and Vite with no UI framework. A single render function turns state into SVG, and the editor and the PNG export both use it, so the export matches the screen. The export serialises that SVG, draws it onto a canvas and encodes it as a PNG, all in the browser. The hand artwork is generated from a skeleton by a script. The snap points are JSON, and the left hand's points are mirrored from the right.
 
-The privacy rules are tested, not just stated. Playwright tests in Chromium, Firefox and WebKit check for no network requests, no storage, no change to the URL or history, and a blank app after Back or a reload. Other tests cover phone layouts, axe accessibility checks and pixel snapshots of the export. GitHub Pages deploys only if every test passes.
+The privacy rules are tested. Playwright tests in Chromium, Firefox and WebKit check for no network requests, no storage, no change to the URL or history, and a blank app after Back or a reload. Other tests cover phone layouts, axe accessibility checks and pixel snapshots of the export. GitHub Pages deploys only if every test passes.
 
 {{< iframe src="https://hand-annotator.neale.dev/" height="900" >}}

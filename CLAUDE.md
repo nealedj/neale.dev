@@ -75,6 +75,12 @@ Light theme only. Tokens live in `static/css/site.css` `:root`.
 
 No Bootstrap, jQuery, or icon font libraries are used.
 
+## Writing style
+
+- British English throughout: licence (noun), colour, organisation, programme, centre, modelling, whilst is fine.
+- Follow the `humanize-ai-writing` skill rules for all site copy: no em dashes (use a comma, colon, full stop or brackets), straight quotes, sentence-case headings, no "not just X, but Y", no puffery.
+- Date ranges use a spaced en dash: `2019 – Now`.
+
 ## Gotchas
 
 - `unsafe = true` in `[markup.goldmark.renderer]` allows raw HTML in Markdown (needed for aviation page)

@@ -138,7 +138,7 @@ const title = titleArg || `The ${taskDist.toFixed(0)}km flight`;
 // shaded area under the barogram: the altitude line closed down to 0 ft
 const baroArea = `${bx(t0)},${by(0)} ${baroPts} ${bx(t1)},${by(0)}`;
 
-console.log(`  <!-- FLIGHT TRACE — generated from the ${titleCase(date)} IGC log by scripts/igc-trace.js -->
+console.log(`  <!-- FLIGHT TRACE: generated from the ${titleCase(date)} IGC log by scripts/igc-trace.js -->
   <section class="section container" id="trace" aria-labelledby="trace-title">
     <div class="section-head">
       <span class="eyebrow">Flight trace</span>
