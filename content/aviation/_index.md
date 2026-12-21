@@ -47,8 +47,11 @@ milestones:
   - date: Aug 2026
     title: Passed my TMG skills test in a Grob 109B
     photo: tmg_skills_test
+  - date: Nov 2026
+    title: Bought a share in G-IPSI, a Grob 109B
+    photo: ipsi
 ---
 
 I first went gliding at 14 with the Air Scouts, then didn't fly again for twenty years. In 2022 I joined South Wales Gliding Club at Usk. I went solo the following April.
 
-I now fly a PIK 20D, G-DDLY. Here's [the track from a day out to Lake Vyrnwy](#trace) and a few [photos from other flights](/aviation/gallery/).
+I now fly a PIK 20D, G-DDLY, and have a share in a Grob 109B motorglider, G-IPSI. Here's [the track from a day out to Lake Vyrnwy](#trace) and a few [photos from other flights](/aviation/gallery/).
