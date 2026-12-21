@@ -1,30 +1,25 @@
 {
     "title":"IGC Flight Log Analyser",
     "link":"https://github.com/nealedj/igc-analyser",
-    "description":"Browser-based glider flight log analyser: phase split, climbs and circle geometry, wind, and the energy balance of the straight legs.",
+    "description":"Open a flight log to see how much time you spent circling and how each climb went, one turn at a time.",
     "tags":["TypeScript", "Vite", "SVG"],
     "featured":true
 }
 
-## What it's for
+An average climb rate can hide quite a lot. Looking at each turn separately makes it easier to see whether you got closer to the centre of a thermal or drifted away from it.
 
-Turns a glider flight log into a soaring debrief: how the flight split between circling and cruising, what each climb did, what the wind was, and what the air was doing on the straight legs.
+Drop an IGC file onto [igc.neale.dev](https://igc.neale.dev/). The analysis runs in the browser and the file stays on your machine.
 
-## How to use it
+## Reading the results
 
-Open [igc.neale.dev](https://igc.neale.dev/) and drop an IGC file onto the page. The analysis appears in the tab. Nothing is uploaded, and once the page has loaded it works with the network off.
+The first thing to look at is the split between circling and cruising. If you only spent 15% of the flight circling, a detailed critique of your thermalling probably isn't much use.
 
-## Features
+The analyser estimates wind from the drift of complete circles. It shows how many circles went into each estimate. If your logger took too few fixes per turn to tell how well you centred, it flags that too.
 
-- Phase split first, which decides the kind of debrief the flight gets: a day spent 15% circling isn't graded as a thermalling flight
-- Climb analysis circle by circle, showing whether centring improved, decayed or oscillated, which an average would hide
-- Wind from the drift of whole circles, reported with the circle count behind each estimate so you can see when it isn't evidence
-- Airmass figures for the straight legs, with polar sink for the speed and density flown taken out
-- Declared tasks read from the `C` records and shown as a declaration (shape, legs, total), with take-off and landing records excluded, and no pretence of being a claim
-- Caveats sit above the figures they affect: a coarse logger fix rate can't show centring inside a circle, and every airmass figure is only as good as the assumed polar
+On the straight legs it estimates what the air was doing by allowing for the glider's own sink rate. That figure depends on how well the assumed polar matches the glider.
 
-## How it works
+## Checking the calculations
 
-Everything runs client-side. The file is read with the File API and analysed in the browser. There's no backend, no upload and no analytics. The analysis core is a dependency-free TypeScript port of a Python implementation, which stays in the repository as the test oracle: golden fixtures have to match it number for number, and any deliberate divergence is registered and explained.
+The original analysis was in Python. The browser version is in TypeScript. Both run against the same sample logs so I can check the results against each other.
 
 {{< iframe src="https://igc.neale.dev/" height="900" >}}

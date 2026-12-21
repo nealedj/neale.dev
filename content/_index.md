@@ -1,15 +1,12 @@
 ---
-title: "Home"
+title: "David Neale"
 date: 2018-02-10T18:56:13-05:00
 sitemap:
-  priority : 1.0
+  priority: 1.0
 ---
-I help organisations build, deliver and manage software that's reliable, secure and does the job.
 
-My career has followed an unusual arc: from police software at Avon and Somerset Constabulary, to building Google's global developer programmes at scale, to architecting the UK's first fully digital census, to leading technology strategy at Admiral Money. Each step has been about larger scale, higher stakes, and more complex trade-offs.
+I'm Chief Architect at Admiral Money in Cardiff. I started out in application support at Avon and Somerset Constabulary in 2007, then moved into software development.
 
-I'm currently Chief Architect at Admiral Money, where I own the technology strategy for a £1.8bn consumer lending business. Day to day that means navigating the tension between moving fast and not breaking things (something I find genuinely interesting). I've also been driving our adoption of AI tooling, from governed LLM access across the business to agentic developer tooling with Claude Code.
+I still write code. I usually have a terminal open, although these days it's more likely to be running Claude Code than vim.
 
-Aviation has sharpened how I think about engineering. Holding a Sailplane Pilot Licence and working towards further ratings has given me a deep respect for systems thinking and human factors. In safety-critical environments, clear checklists, unambiguous communication, and disciplined decision-making are what keeps things from going wrong. I bring that same diligence to architecture decisions, incident response, and the moments when there's no one else in the room to defer to.
-
-Outside of work you'll find me flying, tinkering with electronics (including the avionics panel of my PIK 20D glider), walking, or failing to make time for guitar.
+I [fly gliders](/aviation/) at South Wales Gliding Club, where I'm also the Safety Officer. At the moment I'm building a new instrument panel for my PIK 20D.

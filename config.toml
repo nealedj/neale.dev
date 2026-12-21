@@ -9,7 +9,7 @@ email = "david@neale.dev"
 favicon = "img/logo.svg"
 firstName = "David"
 lastName = "Neale"
-description = "Chief Architect at Admiral Money. Before that: the 2021 census, Google's developer programmes and police software."
+description = "David Neale, Chief Architect at Admiral Money in Cardiff and glider pilot at South Wales Gliding Club."
 profileImage = "img/davidportrait.jpg"
 
 [params.google]
@@ -22,3 +22,8 @@ home = ["HTML"]
 
 [markup.goldmark.renderer]
 unsafe = true
+
+# Let Hugo generate small previews while keeping the original image URLs.
+[[module.mounts]]
+source = "static/img"
+target = "assets/img"

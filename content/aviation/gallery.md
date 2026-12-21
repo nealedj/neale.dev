@@ -1,11 +1,9 @@
 ---
-title: "Gallery"
+title: "Flight gallery"
 date: 2025-01-27
 weight: 20
 description: "A selection of gliding photos"
 ---
-
-## Flight gallery
 
 <div class="gallery-grid">
 <div class="gallery-item">

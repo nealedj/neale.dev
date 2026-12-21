@@ -11,23 +11,13 @@
 
 {{ partial "nav.html" . }}
 
-<main id="main" class="site-main not-found">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-pill hero-pill--plain hero-pill--mono">
-      <span class="live-dot" aria-hidden="true"></span>
-      <span class="hero-pill-role">404 · Position uncertain</span>
-    </div>
-    <h1 id="hero-title">Off-airfield landing.</h1>
-    <p class="hero-sub">
-      The page you were looking for isn't here. No drama. Height is
-      decision-making time. Pick a safe field and fly the approach:
-    </p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="/">Return to base</a>
-      <a class="btn btn-ghost" href="/aviation/">Aviation {{ partial "icon.html" (dict "name" "arrow-right") }}</a>
-      <a class="btn btn-ghost" href="/#projects">Projects {{ partial "icon.html" (dict "name" "arrow-right") }}</a>
-    </div>
-  </section>
+<main id="main" class="site-main container">
+  <div class="page-header">
+    <span class="eyebrow">404 · Position uncertain</span>
+    <h1>Off-airfield landing</h1>
+    <p>The page you were looking for isn't here. <a href="/">Return to base</a>
+      or have a look through the <a href="/aviation/">logbook</a>.</p>
+  </div>
 </main>
 
 {{ partial "footer.html" . }}
