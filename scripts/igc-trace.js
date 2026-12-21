@@ -124,12 +124,12 @@ for (let a=1000; a<=altTop; a+=1000) gridLines.push({y: by(a), label: a});
 // ---- emit section markup ----
 const markers = tpMarkers.map(m => {
   const l = Object.assign({dx: 0, dy: -14, anchor: 'middle'}, LABELS[m.name]);
-  return `            <circle class="tr-tp" cx="${m.x}" cy="${m.y}" r="4"/>\n` +
-         `            <text class="tr-label" x="${(+m.x + l.dx).toFixed(1)}" y="${(+m.y + l.dy).toFixed(1)}" text-anchor="${l.anchor}">${m.name}</text>`;
+  return `          <circle class="tr-tp" cx="${m.x}" cy="${m.y}" r="4"/>\n` +
+         `          <text class="tr-label" x="${(+m.x + l.dx).toFixed(1)}" y="${(+m.y + l.dy).toFixed(1)}" text-anchor="${l.anchor}">${m.name}</text>`;
 }).join('\n');
 const grid = gridLines.map(g =>
-  `              <line class="tr-grid" x1="44" y1="${g.y}" x2="630" y2="${g.y}"/>\n` +
-  `              <text class="tr-axis" x="38" y="${(+g.y + 3).toFixed(1)}" text-anchor="end">${g.label}</text>`
+  `            <line class="tr-grid" x1="44" y1="${g.y}" x2="630" y2="${g.y}"/>\n` +
+  `            <text class="tr-axis" x="38" y="${(+g.y + 3).toFixed(1)}" text-anchor="end">${g.label}</text>`
 ).join('\n');
 const off = fmtT(t0) + 'Z', land = fmtT(t1) + 'Z';
 const titleCase = s => s.replace(/\w\S*/g, w => w[0] + w.slice(1).toLowerCase());
@@ -139,52 +139,41 @@ const title = titleArg || `The ${taskDist.toFixed(0)}km flight`;
 const baroArea = `${bx(t0)},${by(0)} ${baroPts} ${bx(t1)},${by(0)}`;
 
 console.log(`  <!-- FLIGHT TRACE: generated from the ${titleCase(date)} IGC log by scripts/igc-trace.js -->
-  <section class="section container" id="trace" aria-labelledby="trace-title">
-    <div class="section-head">
-      <span class="eyebrow">Flight trace</span>
-      <h2 id="trace-title">${title}</h2>
-      <p>${route}. The actual GPS track, turnpoints and barogram, plotted straight from the IGC logger file.</p>
-    </div>
-    <div class="showcase">
-      <div class="showcase-bar">
-        <span class="showcase-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>IGC log · ${titleCase(date)}</span>
-        <span class="showcase-bar-end">${taskDist.toFixed(0)} km triangle</span>
-      </div>
-      <div class="trace-body">
-        <figure class="trace-map">
-          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GPS trace of the ${taskDist.toFixed(0)}km task: a triangle from ${task.map(p => titleCase(p.name)).join(' to ')}">
-            <polyline class="tr-task" points="${taskPts}"/>
-            <polyline class="tr-line" points="${tracePts}"/>
+  <section class="flight" id="trace" aria-labelledby="trace-title">
+    <h2 id="trace-title">${title}</h2>
+    <p>${route} · ${titleCase(date)}</p>
+    <div class="trace-body">
+      <figure class="trace-map">
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GPS trace of the ${taskDist.toFixed(0)}km task: a triangle from ${task.map(p => titleCase(p.name)).join(' to ')}">
+          <polyline class="tr-task" points="${taskPts}"/>
+          <polyline class="tr-line" points="${tracePts}"/>
 ${markers}
-          </svg>
-          <figcaption class="trace-caption eyebrow">
-            <span class="trace-key"><span class="trace-key-line"></span> Actual GPS track</span>
-            <span class="trace-key"><span class="trace-key-task"></span> Declared task</span>
-          </figcaption>
-        </figure>
-        <div class="trace-side">
-          <dl class="trace-data">
-            <div><dt class="eyebrow">Date</dt><dd>${titleCase(date)}</dd></div>
-            <div><dt class="eyebrow">Glider</dt><dd>${glider}</dd></div>
-            <div><dt class="eyebrow">Task</dt><dd>${taskDist.toFixed(0)} km triangle</dd></div>
-            <div><dt class="eyebrow">Distance flown</dt><dd>${Number(dist.toFixed(0)).toLocaleString()} km</dd></div>
-            <div><dt class="eyebrow">Max altitude</dt><dd>${maxAlt.toLocaleString()} ft</dd></div>
-            <div><dt class="eyebrow">Duration</dt><dd>${hh}h ${String(mm).padStart(2,'0')}m · ${off} – ${land}</dd></div>
-          </dl>
-          <figure class="trace-baro showcase-panel">
-            <figcaption class="trace-caption eyebrow"><span>Barogram</span><span>Peak ${maxAlt.toLocaleString()} ft</span></figcaption>
-            <svg viewBox="0 0 ${BW} ${BH}" role="img" aria-label="Barogram: altitude over the duration of the flight, peaking at ${maxAlt.toLocaleString()} feet">
+        </svg>
+        <figcaption class="trace-caption eyebrow">
+          <span class="trace-key"><span class="trace-key-line"></span> Actual GPS track</span>
+          <span class="trace-key"><span class="trace-key-task"></span> Declared task</span>
+        </figcaption>
+      </figure>
+      <div class="trace-side">
+        <dl class="trace-data">
+          <div><dt class="eyebrow">Glider</dt><dd>${glider}</dd></div>
+          <div><dt class="eyebrow">Task</dt><dd>${taskDist.toFixed(0)} km triangle</dd></div>
+          <div><dt class="eyebrow">Distance flown</dt><dd>${Number(dist.toFixed(0)).toLocaleString()} km</dd></div>
+          <div><dt class="eyebrow">Max altitude</dt><dd>${maxAlt.toLocaleString()} ft</dd></div>
+          <div><dt class="eyebrow">Duration</dt><dd>${hh}h ${String(mm).padStart(2,'0')}m · ${off} – ${land}</dd></div>
+        </dl>
+        <figure class="trace-baro">
+          <figcaption class="trace-caption eyebrow"><span>Barogram</span><span>Peak ${maxAlt.toLocaleString()} ft</span></figcaption>
+          <svg viewBox="0 0 ${BW} ${BH}" role="img" aria-label="Barogram: altitude over the duration of the flight, peaking at ${maxAlt.toLocaleString()} feet">
 ${grid}
-              <line class="tr-grid" x1="44" y1="${by(0)}" x2="630" y2="${by(0)}"/>
-              <polygon class="tr-area" points="${baroArea}"/>
-              <polyline class="tr-line" points="${baroPts}"/>
-              <text class="tr-axis" x="44" y="${BH - 8}">${off}</text>
-              <text class="tr-axis" x="630" y="${BH - 8}" text-anchor="end">${land}</text>
-              <text class="tr-axis" x="38" y="${BH - 8}" text-anchor="end">ALT FT</text>
-            </svg>
-          </figure>
-        </div>
+            <line class="tr-grid" x1="44" y1="${by(0)}" x2="630" y2="${by(0)}"/>
+            <polygon class="tr-area" points="${baroArea}"/>
+            <polyline class="tr-line" points="${baroPts}"/>
+            <text class="tr-axis" x="44" y="${BH - 8}">${off}</text>
+            <text class="tr-axis" x="630" y="${BH - 8}" text-anchor="end">${land}</text>
+            <text class="tr-axis" x="38" y="${BH - 8}" text-anchor="end">ALT FT</text>
+          </svg>
+        </figure>
       </div>
     </div>
   </section>`);

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Neale | Hands-on technical leader</title>
+  <title>David Neale | Chief Architect at Admiral Money</title>
   <meta name="description" content="{{ .Site.Params.description }}">
-  <meta property="og:title" content="David Neale | Hands-on technical leader">
+  <meta property="og:title" content="David Neale | Chief Architect at Admiral Money">
   <meta property="og:description" content="{{ .Site.Params.description }}">
   <meta property="og:image" content="{{ "img/og-card.png" | absURL }}">
   <meta property="og:image:width" content="1200">
@@ -19,477 +19,64 @@
 
 {{ partial "nav.html" . }}
 
-<main id="main" class="site-main">
-
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title">
-    <a class="hero-pill" href="#about">
-      <img src="/img/davidportrait.jpg" alt="" width="32" height="32">
-      <span class="hero-pill-name">David Neale</span>
-      <span class="hero-pill-sep" aria-hidden="true"></span>
-      <span class="hero-pill-role">Chief Architect, Admiral Money</span>
-    </a>
-    <h1 id="hero-title">Highly experienced technical leader</h1>
-    <p class="hero-sub">
-      Feasibility, risk and a plan, proof of concepts, and hands on delivery
-    </p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#case">See featured work</a>
-      <a class="btn btn-ghost" href="#contact">Get in touch {{ partial "icon.html" (dict "name" "arrow-right") }}</a>
-    </div>
+<main id="main" class="site-main container">
+  <section class="intro" id="about" aria-labelledby="name">
+    <h1 id="name">{{ .Title }}</h1>
+    {{ $portrait := resources.Get .Site.Params.profileImage }}
+    {{ $small := $portrait.Resize "180x" }}
+    {{ $large := $portrait.Resize "600x" }}
+    <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 180w, {{ $large.RelPermalink }} 600w"
+      sizes="(max-width: 780px) 90px, 281px" alt="" width="{{ $large.Width }}" height="{{ $large.Height }}">
+    <div class="intro-copy">{{ .Content }}</div>
   </section>
 
-  <!-- STATS -->
-  <section class="container" aria-label="At a glance">
-    <div class="stats">
-      <div class="stat">
-        <span class="eyebrow">Companies</span>
-        <div class="stat-num">6</div>
-      </div>
-      <div class="stat">
-        <span class="eyebrow">Concurrent users load-tested for the census</span>
-        <div class="stat-num">1<span class="unit">m</span></div>
-      </div>
-      <div class="stat">
-        <span class="eyebrow">In software</span>
-        <div class="stat-num">20<span class="unit">yrs</span></div>
-      </div>
+  <article class="split" id="case" aria-labelledby="case-title">
+    <div>
+      <p class="eyebrow">Office for National Statistics <span>2018 – 2019</span></p>
+      <h2 id="case-title">Preparing for the 2021 census</h2>
+      <p>I was a technical lead on the ONS architecture team. We designed the migration
+        of the Survey Data Collection software from AWS to Google Cloud for the census.</p>
+      <p>I also designed the performance testing strategy to simulate a million
+        households filling in the questionnaire at once.</p>
+      <p><a href="https://www.ons.gov.uk/peoplepopulationandcommunity/householdcharacteristics/homeinternetandsocialmediausage/articles/deliveringthecensus2021digitalservice/2021-10-04/pdf">ONS report on the digital census</a> (PDF).</p>
     </div>
+    <aside class="figures" aria-label="Census day figures">
+      <p class="eyebrow">Census day <span>21 March 2021</span></p>
+      <p><strong>30,186</strong> requests per second at peak</p>
+      <p><strong>427,838</strong> submissions in the busiest hour</p>
+    </aside>
+  </article>
+
+  <section class="split" id="projects" aria-labelledby="projects-title">
+    <div>
+      <h2 id="projects-title">At the gliding club</h2>
+      <p>Where do we actually fly on the approach to Usk? To find out, I
+        <a href="/projects/creations/swgc-igc-analysis/">plotted a season's worth of flight logs</a>
+        on one map.</p>
+      <p>One wrinkle is that the loggers record positions at regular time intervals.
+        A slow glider leaves more dots on the map than a fast one flying the same route.
+        I used points at fixed distances along each track instead.</p>
+      <p>There are a few other <a href="/projects/creations/">small projects</a>,
+        mostly to do with flying.</p>
+    </div>
+    <figure>
+      <a href="/aviation/#trace"><img src="/img/aviation/gold_distance_300km.jpg" loading="lazy"
+        alt="My PIK 20D at Usk. View the flight trace."></a>
+      <figcaption>G-DDLY on the day I flew <a href="/aviation/#trace">from Usk to Worcester,
+        Lake Vyrnwy and back</a>.</figcaption>
+    </figure>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section container" id="about" aria-labelledby="about-title">
-    <div class="section-head">
-      <span class="eyebrow">About</span>
-    </div>
-    <div class="about-grid">
-      <figure class="portrait-card">
-        <img src="/img/davidportrait.jpg" alt="David Neale" width="480" height="600" loading="lazy">
-        <figcaption><span>David Neale</span><span class="muted">Cardiff, UK</span></figcaption>
-      </figure>
-      <div>
-        <div class="prose">
-          <p>
-            I started in application support at Avon and Somerset Constabulary in 2007 and moved into
-            development. Since then I've architected platforms for Google's open-source programmes (users
-            in 123 countries), and designed the performance testing and led the cloud portability work
-            for the 2021 UK Census platform, which went on to peak at 30,186 requests per second. Since
-            2019 I've been Chief Architect at Admiral Money, where the loan book has grown from £400m to
-            £1.8bn.
-          </p>
-          <p>
-            People usually come to me with an idea and a question: is this possible, how hard will it
-            be, and how do we plan it? I give a straight answer, then help turn it into a delivery plan.
-            Lately that's often about AI: giving a regulated business governed access to LLMs, and
-            rolling out agentic coding tools across an engineering team.
-          </p>
-          <p><b>What I help with</b></p>
-          <ul>
-            <li>Feasibility and risk assessment for ambitious technical ideas</li>
-            <li>Cloud and platform architecture (AWS, GCP, Kubernetes, Terraform)</li>
-            <li>Scaling and performance testing for high-stakes launches</li>
-            <li>Practical, governed adoption of generative AI and AI-assisted development</li>
-            <li>Technical strategy that engineers and executives can both act on</li>
-          </ul>
-          <p>
-            I'm still very hands on. I always have a terminal open although it's more likely to be
-            running Claude Code than vim.
-          </p>
-          <p>
-            Outside work I <a href="/aviation/">fly gliders</a>. I hold a Sailplane Pilot Licence,
-            I'm Safety Officer at South Wales Gliding Club, and I'm building a new instrument panel
-            for my PIK 20D. I also cook, tinker with electronics, play piano and guitar, and take
-            the camper van away when I can.
-          </p>
-        </div>
-      </div>
+  <section class="split" id="experience" aria-labelledby="experience-title">
+    <div>
+      <h2 id="experience-title">Work</h2>
+      <p>I've been at Admiral Money since 2019. I look after our technology strategy and
+        designed and built the system we use to process loan applications.</p>
+      <p>Before the ONS I spent nearly six years at Potato in London, working on
+        Google Summer of Code, Google Code-in and other projects for Google.</p>
+      <p id="skills"><a href="/cv/">Read my CV</a>, including <a href="/cv/#tools-and-qualifications">tools and qualifications</a>.</p>
     </div>
   </section>
-
-  <!-- CASE STUDY -->
-  <section class="section container" id="case" aria-labelledby="case-title">
-    <div class="section-head">
-      <span class="eyebrow">Featured work</span>
-      <h2 id="case-title">2021 UK Digital-First Census</h2>
-      <p>One huge event, every ten years.</p>
-    </div>
-    <article class="showcase">
-      <div class="showcase-bar">
-        <span class="showcase-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>Case study · Office for National Statistics</span>
-        <span class="showcase-bar-end">2018 – 2019</span>
-      </div>
-      <div class="showcase-body">
-        <div class="showcase-main">
-          <dl class="case-meta">
-            <div><dt class="eyebrow">Client</dt><dd>Office for National Statistics</dd></div>
-            <div><dt class="eyebrow">Dates</dt><dd>2018 – 2019</dd></div>
-            <div><dt class="eyebrow">Role</dt><dd>Technical Lead / Architect</dd></div>
-            <div><dt class="eyebrow">Scale</dt><dd>~1M concurrent users</dd></div>
-          </dl>
-          <h3 class="case-lead">The UK holds a census once a decade and 2021 was the first to be designed digital-first.</h3>
-          <div class="case-block">
-            <h4 class="eyebrow">The challenge</h4>
-            <p>
-              The existing survey data collection platform was running on AWS. The architectural
-              team had two mandates: prove that the system was cloud-portable by migrating it to
-              Google Cloud Platform, and show that it could handle the expected peak load:
-              roughly one million households trying to complete it at the same time on census day.
-            </p>
-          </div>
-          <div class="case-block">
-            <h4 class="eyebrow">My role</h4>
-            <p>
-              I joined the ONS architecture team as a technical lead for the electronic questionnaire
-              (eQ) application. I subsequently moved into the Cloud Architecture team to work
-              across software engineering, DevOps and architecture. I led the AWS-to-GCP cloud portability work,
-              introducing Kubernetes-native deployments as part of the migration. I also designed
-              the performance testing strategy. Generating a million realistic synthetic users at
-              once is hard in itself: it meant modelling how people submit and how much headroom the
-              infrastructure needed. We worked closely with Google engineers, because our load was
-              beyond what they normally planned for.
-            </p>
-          </div>
-          <div class="case-block">
-            <h4 class="eyebrow">The outcome</h4>
-            <p>
-              On 21 March 2021 the census launched and the digital collection system held. It peaked
-              at 30,186 requests per second, with 427,838 submissions in the peak hour.
-            </p>
-            <p>A technical review of the delivery can be downloaded from the ONS:
-              <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/householdcharacteristics/homeinternetandsocialmediausage/articles/deliveringthecensus2021digitalservice/2021-10-04/pdf">Delivering the Census 2021 digital service</a>.
-            </p>
-          </div>
-        </div>
-        <aside class="showcase-panel" aria-label="Census day in numbers">
-          <span class="eyebrow">Census day · 21 March 2021</span>
-          <div class="case-figures">
-            <div class="case-figure">
-              <div class="case-figure-num">30,186</div>
-              <div class="case-figure-label">requests per second at peak</div>
-            </div>
-            <div class="case-figure">
-              <div class="case-figure-num">427,838</div>
-              <div class="case-figure-label">submissions in the peak hour</div>
-            </div>
-            <div class="case-figure">
-              <div class="case-figure-num">~1M</div>
-              <div class="case-figure-label">concurrent users modelled in performance testing</div>
-            </div>
-            <div class="case-figure">
-              <div class="case-figure-num">AWS {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon-inline") }} GCP</div>
-              <div class="case-figure-label">cloud portability proven, with Kubernetes-native deployments</div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </article>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="section container" id="skills" aria-labelledby="skills-title">
-    <div class="section-head">
-      <span class="eyebrow">Skills</span>
-      <h2 id="skills-title">Stack</h2>
-      <p>What I've used most.</p>
-    </div>
-    <ul class="tile-grid">
-      <li class="tile"><span class="tile-name">Amazon Web Services</span><span class="eyebrow">Cloud</span></li>
-      <li class="tile"><span class="tile-name">Google Cloud Platform</span><span class="eyebrow">Cloud</span></li>
-      <li class="tile"><span class="tile-name">Kubernetes</span><span class="eyebrow">Infra</span></li>
-      <li class="tile"><span class="tile-name">Docker</span><span class="eyebrow">Infra</span></li>
-      <li class="tile"><span class="tile-name">Terraform</span><span class="eyebrow">Infra</span></li>
-      <li class="tile"><span class="tile-name">Linux</span><span class="eyebrow">Infra</span></li>
-      <li class="tile"><span class="tile-name">git</span><span class="eyebrow">Tooling</span></li>
-      <li class="tile"><span class="tile-name">Claude Code</span><span class="eyebrow">Tooling</span></li>
-      <li class="tile"><span class="tile-name">Python</span><span class="eyebrow">Language</span></li>
-      <li class="tile"><span class="tile-name">Go</span><span class="eyebrow">Language</span></li>
-      <li class="tile"><span class="tile-name">TypeScript</span><span class="eyebrow">Language</span></li>
-      <li class="tile"><span class="tile-name">Java</span><span class="eyebrow">Language</span></li>
-      <li class="tile"><span class="tile-name">React</span><span class="eyebrow">Framework</span></li>
-      <li class="tile"><span class="tile-name">PostgreSQL</span><span class="eyebrow">Data</span></li>
-      <li class="tile"><span class="tile-name">MySQL</span><span class="eyebrow">Data</span></li>
-      <li class="tile"><span class="tile-name">DynamoDB</span><span class="eyebrow">Data</span></li>
-    </ul>
-    <div class="skills-extra">
-      <div class="card">
-        <h3 class="eyebrow">Architecture &amp; strategy</h3>
-        <ul class="tag-list">
-          <li class="pill">Cloud Architecture</li>
-          <li class="pill">Technical Strategy</li>
-          <li class="pill">API Design</li>
-          <li class="pill">Microservices</li>
-          <li class="pill">Distributed Systems</li>
-          <li class="pill">TOGAF</li>
-          <li class="pill">Cybersecurity</li>
-          <li class="pill">Gen AI</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 class="eyebrow">Certifications</h3>
-        <ul class="cert-list">
-          <li>{{ partial "icon.html" (dict "name" "shield") }}AWS Solutions Architect – Professional</li>
-          <li>{{ partial "icon.html" (dict "name" "shield") }}AWS Solutions Architect – Associate</li>
-          <li>{{ partial "icon.html" (dict "name" "shield") }}TOGAF® 9</li>
-          <li>{{ partial "icon.html" (dict "name" "shield") }}CCSP</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="section container" id="experience" aria-labelledby="experience-title">
-    <div class="section-head">
-      <span class="eyebrow">Experience</span>
-      <h2 id="experience-title">Engineering logbook</h2>
-      <p>Professional experience, most recent first.</p>
-    </div>
-    <ol class="job-list">
-
-      <li class="card job">
-        <div class="job-meta">
-          <span class="eyebrow job-date">2019 – Now</span>
-          <span class="eyebrow">Cardiff · 7 yrs</span>
-          <span class="pill"><span class="live-dot" aria-hidden="true"></span>Current role</span>
-        </div>
-        <div class="job-body">
-          <h3>Chief Architect</h3>
-          <div class="job-co">Admiral Money</div>
-          <p>
-            Own the technology strategy. Joined when the company had £400m of loan balances
-            and wasn't yet profitable; in 2025 it managed £1.8bn with £26m profit.
-          </p>
-          <ul>
-            <li>Direct integration with price comparison websites offering real-rate loan quotes, including a high-performance decision engine.</li>
-            <li>Designed and delivered the company's microservice platform on Kubernetes (EKS).</li>
-            <li>Designed and implemented a loan originations system; extended into wider CRM capabilities.</li>
-            <li>Drove AI adoption across the business: governed self-hosted AI chat platform, Claude Code for agentic dev tooling, early contact-centre experiments.</li>
-          </ul>
-          <ul class="tag-list" aria-label="Technologies">
-            <li class="pill">Kubernetes</li><li class="pill">AWS</li><li class="pill">Go</li><li class="pill">Python</li><li class="pill">Terraform</li><li class="pill">Docker</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="card job">
-        <div class="job-meta">
-          <span class="eyebrow job-date">2018 – 2019</span>
-          <span class="eyebrow">ONS · 1y 5m</span>
-        </div>
-        <div class="job-body">
-          <h3>Technical Lead</h3>
-          <div class="job-co">Office for National Statistics</div>
-          <p>
-            Tech lead on a multidisciplinary team developing the dynamic form builder
-            powering online surveys. Moved into the architectural team focused on the 2021
-            UK digital-first census systems.
-          </p>
-          <ul>
-            <li>Led cloud portability: AWS to GCP migration with Kubernetes-native deployments.</li>
-            <li>Designed a scalable perf testing solution simulating 1M concurrent users.</li>
-            <li>Worked across engineering, DevOps and architecture disciplines.</li>
-          </ul>
-          <ul class="tag-list" aria-label="Technologies">
-            <li class="pill">Kubernetes</li><li class="pill">GCP</li><li class="pill">AWS</li><li class="pill">Python</li><li class="pill">Go</li><li class="pill">Terraform</li><li class="pill">React</li><li class="pill">Docker</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="card job">
-        <div class="job-meta">
-          <span class="eyebrow job-date">2012 – 2018</span>
-          <span class="eyebrow">London · 5y 10m</span>
-        </div>
-        <div class="job-body">
-          <h3>Senior Developer</h3>
-          <div class="job-co">Potato London Ltd</div>
-          <p>
-            Joined as a contractor working on Google projects and was offered a permanent
-            role; promoted to senior developer not long after.
-          </p>
-          <ul>
-            <li>Architected two web applications for Google's open-source programmes, Summer of Code and Code-in, as tech lead on a team of up to 18. The project cost around $2m and had users in 123 countries.</li>
-            <li>Designed Google Partners' global incentivisation programme with 30-language support and a fault-tolerant distributed transaction system.</li>
-            <li>Tech lead for the backend API of Montage, a collaborative YouTube discovery platform from Google Ideas (now Jigsaw), later sold to Storyful and open-sourced.</li>
-            <li>Rewrote engineering hiring test to be both more revealing and more respectful of candidates' time.</li>
-          </ul>
-          <ul class="tag-list" aria-label="Technologies">
-            <li class="pill">Python</li><li class="pill">JS</li><li class="pill">App Engine</li><li class="pill">Django</li><li class="pill">Angular</li><li class="pill">MySQL</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="card job">
-        <div class="job-meta">
-          <span class="eyebrow job-date">2011 – 2012</span>
-          <span class="eyebrow">Cardiff · 1y 1m</span>
-        </div>
-        <div class="job-body">
-          <h3>Senior Web Developer</h3>
-          <div class="job-co">The Number UK Ltd (118 118)</div>
-          <p>
-            Continued development of the ASP.NET MVC website, then co-architected a
-            cloud-hosted global search API used across kgb's international group. Wrote a
-            durable, multi-threaded distribution system keeping data indexed across SQL,
-            MongoDB and ElasticSearch.
-          </p>
-          <ul class="tag-list" aria-label="Technologies">
-            <li class="pill">C#</li><li class="pill">Python</li><li class="pill">ASP.NET MVC</li><li class="pill">Django</li><li class="pill">AWS</li><li class="pill">MongoDB</li><li class="pill">ElasticSearch</li><li class="pill">RabbitMQ</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="card job">
-        <div class="job-meta">
-          <span class="eyebrow job-date">2010 – 2011</span>
-          <span class="eyebrow">Cardiff · 11m</span>
-        </div>
-        <div class="job-body">
-          <h3>Senior Web Developer</h3>
-          <div class="job-co">Zipporah Ltd</div>
-          <p>
-            Re-architected a suite of solutions in use across local government in UK and
-            Australia. Guided a team of six in MVC, NHibernate, IoC and unit testing;
-            introduced continuous integration.
-          </p>
-          <ul class="tag-list" aria-label="Technologies">
-            <li class="pill">C#</li><li class="pill">JS</li><li class="pill">ASP.NET MVC</li><li class="pill">MS SQL Server</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="card job">
-        <div class="job-meta">
-          <span class="eyebrow job-date">2007 – 2010</span>
-          <span class="eyebrow">Bristol · 3y 4m</span>
-        </div>
-        <div class="job-body">
-          <h3>Software Engineer</h3>
-          <div class="job-co">Avon and Somerset Constabulary</div>
-          <p>
-            Started in second-line application support, then moved into software
-            development.
-          </p>
-        </div>
-      </li>
-
-    </ol>
-    <div class="log-totals">
-      <span class="eyebrow">Totals carried forward</span>
-      <span class="log-totals-vals">
-        <span>19 yrs</span>
-        <span>6 companies</span>
-        <span>80+ engineers led</span>
-        <span>£1.8bn loan book</span>
-      </span>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="section container" id="projects" aria-labelledby="projects-title">
-    <div class="section-head">
-      <span class="eyebrow">Projects</span>
-      <h2 id="projects-title">Personal projects</h2>
-      <p>Things I've built, mostly for gliding. All open source.</p>
-    </div>
-    <ul class="feature-row feature-row--3">
-      <li class="feature feature--red">
-        {{ partial "icon.html" (dict "name" "gauge") }}
-        <span class="eyebrow">Latest</span>
-        <h3><a class="feature-link" href="/projects/creations/glider-panel-designer/">Glider Panel Designer</a></h3>
-        <p>A CAD-style tool in the browser for planning a glider instrument panel: front, rear and wiring from one model. It outputs 1:1 cutting templates, a wiring diagram, a wire list and a bill of materials.</p>
-        <span class="feature-meta">TypeScript · React · SVG · Playwright</span>
-      </li>
-      <li class="feature">
-        {{ partial "icon.html" (dict "name" "hand") }}
-        <h3><a class="feature-link" href="/projects/creations/hand-map/">Hand Map</a></h3>
-        <p>A browser-only tool for hand therapists: mark problem areas on a hand diagram, tag them with issue types and export a PNG for the case file. Nothing is saved or sent, and the tests prove it.</p>
-        <span class="feature-meta">TypeScript · Vite · SVG · Playwright</span>
-      </li>
-      <li class="feature">
-        {{ partial "icon.html" (dict "name" "activity") }}
-        <h3><a class="feature-link" href="/projects/creations/igc-analyser/">IGC Flight Log Analyser</a></h3>
-        <p>Drop a glider flight log in the browser and get a soaring debrief: the phase split, the climbs and their circle geometry, the wind, and the energy balance of the straight legs.</p>
-        <span class="feature-meta">TypeScript · Vite · SVG</span>
-      </li>
-      <li class="feature">
-        {{ partial "icon.html" (dict "name" "map") }}
-        <h3><a class="feature-link" href="/projects/creations/swgc-igc-analysis/">SWGC Flight Track Analysis</a></h3>
-        <p>A self-hosted map of a gliding club's flight traces, synced from gliding.app. Density, corridor and gate views, plus 3D over terrain.</p>
-        <span class="feature-meta">TypeScript · React · deck.gl · SQLite</span>
-      </li>
-      <li class="feature">
-        {{ partial "icon.html" (dict "name" "polar") }}
-        <h3><a class="feature-link" href="/projects/creations/polar-visualiser/">Glider Polar Visualiser</a></h3>
-        <p>Interactive polar curve visualiser for gliders. Fetches real data from XCSoar, applies MacCready speed-to-fly theory, and supports ballast adjustments.</p>
-        <span class="feature-meta">JavaScript · Canvas API</span>
-      </li>
-      <li class="feature">
-        {{ partial "icon.html" (dict "name" "calculator") }}
-        <h3><a class="feature-link" href="/projects/creations/loan-amortisation/">Loan Amortisation Calculator</a></h3>
-        <p>A loan schedule calculator compiled to WebAssembly and runnable entirely in the browser. Supports all common interest calculation methods.</p>
-        <span class="feature-meta">Rust · WASM</span>
-      </li>
-    </ul>
-  </section>
-
-  <!-- CURRENTLY -->
-  <section class="section container" id="currently" aria-labelledby="currently-title">
-    <div class="section-head">
-      <span class="eyebrow">Currently</span>
-      <h2 id="currently-title">What I'm working on and thinking about</h2>
-    </div>
-    <ul class="quote-grid">
-      <li class="card quote-card">
-        <div class="quote-head">
-          <span class="quote-avatar">{{ partial "icon.html" (dict "name" "sparkle") }}</span>
-          <div>
-            <h3>Agentic AI in software delivery</h3>
-            <div class="quote-handle">Work</div>
-          </div>
-          <span class="pill quote-status"><span class="live-dot" aria-hidden="true"></span>Active</span>
-        </div>
-        <p>Running Claude Code across my engineering team and learning how to get the best out of it.</p>
-      </li>
-      <li class="card quote-card">
-        <div class="quote-head">
-          <span class="quote-avatar">{{ partial "icon.html" (dict "name" "gauge") }}</span>
-          <div>
-            <h3>Glider avionics panel</h3>
-            <div class="quote-handle">Aviation</div>
-          </div>
-          <span class="pill quote-status">In progress</span>
-        </div>
-        <p>Designing and building a new panel for my PIK 20D.</p>
-      </li>
-      <li class="card quote-card">
-        <div class="quote-head">
-          <span class="quote-avatar">{{ partial "icon.html" (dict "name" "chip") }}</span>
-          <div>
-            <h3>Electronics &amp; embedded systems</h3>
-            <div class="quote-handle">Tinkering</div>
-          </div>
-          <span class="pill quote-status">Ongoing</span>
-        </div>
-        <p>Working through Arduino projects just for fun.</p>
-      </li>
-    </ul>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section container contact" id="contact" aria-labelledby="contact-title">
-    <div class="section-head">
-      <span class="eyebrow">Contact</span>
-      <h2 id="contact-title">Get in touch</h2>
-      <p>The best way to reach me is on LinkedIn. You'll also find my code on GitHub and my flying on Instagram.</p>
-    </div>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="https://www.linkedin.com/in/davidjneale/" rel="noopener">Message me on LinkedIn {{ partial "icon.html" (dict "name" "arrow-up-right") }}</a>
-      <a class="btn btn-ghost" href="https://github.com/nealedj/" rel="noopener">GitHub {{ partial "icon.html" (dict "name" "arrow-up-right") }}</a>
-      <a class="btn btn-ghost" href="https://www.instagram.com/neale.dj/" rel="noopener">Instagram {{ partial "icon.html" (dict "name" "arrow-up-right") }}</a>
-    </div>
-  </section>
-
 </main>
 
 {{ partial "footer.html" . }}

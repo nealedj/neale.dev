@@ -1,26 +1,15 @@
-{{- /* Site navigation. Section links point at /#id so the same markup
-       works on every page; on the homepage js/nav.js highlights the
-       section in view. */ -}}
-{{- $path := .RelPermalink -}}
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-nav">
-  <nav class="site-nav-inner" aria-label="Main">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">DN</span><span class="brand-name">David Neale</span></a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#case">Work</a></li>
-      <li><a href="/#skills">Skills</a></li>
-      <li><a href="/#experience">Experience</a></li>
-      <li><a href="/projects/creations/"{{ if hasPrefix $path "/projects" }} class="is-active" aria-current="page"{{ end }}>Projects</a></li>
-      <li><a href="/aviation/"{{ if hasPrefix $path "/aviation" }} class="is-active" aria-current="page"{{ end }}>Aviation</a></li>
+<header class="container">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="David Neale, home">
+      <span class="brand-mark">DN</span>
+      <span class="brand-name">{{ if .IsHome }}Cardiff, Wales{{ else }}David Neale{{ end }}</span>
+    </a>
+    <ul>
+      <li><a href="/cv/"{{ if eq .RelPermalink "/cv/" }} aria-current="page"{{ end }}>CV</a></li>
+      <li><a href="/projects/creations/"{{ if eq .Section "projects" }} aria-current="true"{{ end }}>Projects</a></li>
+      <li><a href="/aviation/"{{ if eq .Section "aviation" }} aria-current="true"{{ end }}>Flying</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
-    <div class="nav-actions">
-      <a class="btn btn-ghost nav-github" href="https://github.com/nealedj/" rel="noopener">GitHub</a>
-      <a class="btn btn-primary" href="/#contact">Get in touch</a>
-      <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
-        {{ partial "icon.html" (dict "name" "menu" "class" "icon-menu") }}
-        {{ partial "icon.html" (dict "name" "close" "class" "icon-close") }}
-      </button>
-    </div>
   </nav>
 </header>

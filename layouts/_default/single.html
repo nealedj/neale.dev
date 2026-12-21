@@ -1,19 +1,9 @@
 {{ define "main" }}
 <article>
   <header class="page-header">
-    {{ if eq .Section "projects" }}<span class="eyebrow"><a href="/projects/creations/">Projects</a></span>{{ end }}
+    {{ if eq .Section "projects" }}<a class="eyebrow" href="/projects/creations/">Projects</a>{{ end }}
     <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p>{{ . }}</p>{{ end }}
-    {{ with .Params.tags }}
-    <ul class="tag-list" aria-label="Technologies">
-      {{ range . }}<li class="pill">{{ . }}</li>{{ end }}
-    </ul>
-    {{ end }}
-    {{ with .Params.link }}
-    <div class="btn-row">
-      <a class="btn btn-primary" href="{{ . }}" rel="noopener">{{ if in . "github.com" }}Source on GitHub{{ else }}Visit{{ end }} {{ partial "icon.html" (dict "name" "arrow-up-right") }}</a>
-    </div>
-    {{ end }}
+    {{ with .Params.link }}<p><a href="{{ . }}">Source on GitHub</a></p>{{ end }}
   </header>
   <div class="page-body">
     {{ .Content }}
