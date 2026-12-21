@@ -2,7 +2,7 @@
 // section used in layouts/aviation/list.html.
 //
 // Usage: node scripts/igc-trace.js scripts/data/20260719-300km-gold-diamond.igc \
-//          --title "Gold distance &amp; Diamond goal" --flown 317
+//          --title "Gold distance &amp; Diamond goal" --flown 317 --weglide 1163633
 //
 // Prints the full <section> markup to stdout; paste it over the existing
 // FLIGHT TRACE section in the template. Stats (distances, altitude, duration)
@@ -18,6 +18,8 @@ const args = process.argv.slice(2);
 const argVal = name => (i => i < 0 ? null : args[i+1])(args.indexOf(name));
 const titleArg = argVal('--title');
 const flownArg = argVal('--flown');
+const flightId = argVal('--weglide');
+if (flightId && !/^\d+$/.test(flightId)) throw new Error('Expected a numeric WeGlide flight ID');
 const lines = fs.readFileSync(args[0], 'utf8').split(/\r?\n/);
 
 // IGC turnpoint codes are terse; expand the ones we've flown for readability.
@@ -64,6 +66,7 @@ const hdr = re => (lines.find(l => re.test(l)) || '').split(':').pop().trim();
 const dmy = (lines.find(l => /^HFDTE\d{6}/.test(l)) || '').slice(5, 11);
 const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 const date = `${dmy.slice(0,2)} ${MONTHS[+dmy.slice(2,4) - 1]} 20${dmy.slice(4,6)}`;
+const isoDate = `20${dmy.slice(4,6)}-${dmy.slice(2,4)}-${dmy.slice(0,2)}`;
 const glider = [hdr(/^HFGTY/), hdr(/^HFGID/)].filter(Boolean).join(' · ');
 
 // trim ground time: find first/last fix where position changes meaningfully
@@ -141,7 +144,11 @@ const baroArea = `${bx(t0)},${by(0)} ${baroPts} ${bx(t1)},${by(0)}`;
 console.log(`  <!-- FLIGHT TRACE: generated from the ${titleCase(date)} IGC log by scripts/igc-trace.js -->
   <section class="flight" id="trace" aria-labelledby="trace-title">
     <h2 id="trace-title">${title}</h2>
-    <p>${route} · ${titleCase(date)}</p>
+    <p class="flight-route">
+      <span>${route}</span>
+      <time datetime="${isoDate}">${titleCase(date)}</time>${flightId ? `
+      <a class="weglide" href="https://www.weglide.org/flight/${flightId}">View flight on WeGlide</a>` : ''}
+    </p>
     <div class="trace-body">
       <figure class="trace-map">
         <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GPS trace of the ${taskDist.toFixed(0)}km task: a triangle from ${task.map(p => titleCase(p.name)).join(' to ')}">

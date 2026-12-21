@@ -7,6 +7,11 @@ description: "A selection of gliding photos"
 
 <div class="gallery-grid">
 <div class="gallery-item">
+<a href="/img/aviation/ipsi.jpg" target="_blank"><img src="/img/aviation/ipsi.jpg" alt="Grob 109B G-IPSI parked on the grass"></a>
+<p>Bought a share in a Grob 109B motorglider, G-IPSI, in November 2026.</p>
+</div>
+
+<div class="gallery-item">
 <a href="/img/aviation/gold_distance_300km.jpg" target="_blank"><img src="/img/aviation/gold_distance_300km.jpg" alt="PIK 20D G-DDLY on the 300km flight"></a>
 <p>G-DDLY on the day of the 303km triangle: Gold distance and Diamond goal, 19 July 2026.</p>
 </div>

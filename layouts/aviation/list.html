@@ -32,7 +32,11 @@
   <!-- FLIGHT TRACE: generated from the 19 Jul 2026 IGC log by scripts/igc-trace.js -->
   <section class="flight" id="trace" aria-labelledby="trace-title">
     <h2 id="trace-title">Gold distance &amp; Diamond goal</h2>
-    <p>Usk · Worcester · Lake Vyrnwy · Usk · 19 Jul 2026</p>
+    <p class="flight-route">
+      <span>Usk · Worcester · Lake Vyrnwy · Usk</span>
+      <time datetime="2026-07-19">19 Jul 2026</time>
+      <a class="weglide" href="https://www.weglide.org/flight/1163633">View flight on WeGlide</a>
+    </p>
     <div class="trace-body">
       <figure class="trace-map">
         <svg viewBox="0 0 640 560" role="img" aria-label="GPS trace of the 303km task: a triangle from Usk to Worcester to Lake Vyrnwy to Usk">
@@ -88,7 +92,10 @@
   </section>
 
   <section class="logbook" aria-labelledby="logbook-title">
-    <h2 id="logbook-title">Logbook</h2>
+    <div class="logbook-heading">
+      <h2 id="logbook-title">Logbook</h2>
+      <a class="weglide" href="https://www.weglide.org/user/21811">My WeGlide profile</a>
+    </div>
     <ol>
       {{ range .Params.milestones }}
       <li>

@@ -32,7 +32,7 @@ The project list uses each page's title, description and optional image. Hugo ge
 To regenerate the flight trace, run the following command and replace the flight trace section in `layouts/aviation/list.html` with its output.
 
 ```bash
-node scripts/igc-trace.js scripts/data/20260719-300km-gold-diamond.igc --title "Gold distance &amp; Diamond goal" --flown 317
+node scripts/igc-trace.js scripts/data/20260719-300km-gold-diamond.igc --title "Gold distance &amp; Diamond goal" --flown 317 --weglide 1163633
 ```
 
 ## Local Development
