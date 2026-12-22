@@ -3,7 +3,7 @@
   <header class="page-header">
     {{ if eq .Section "projects" }}<a class="eyebrow" href="/projects/creations/">Projects</a>{{ end }}
     <h1>{{ .Title }}</h1>
-    {{ with .Params.link }}<p><a href="{{ . }}">Source on GitHub</a></p>{{ end }}
+    {{ partial "project-links.html" . }}
   </header>
   <div class="page-body">
     {{ .Content }}

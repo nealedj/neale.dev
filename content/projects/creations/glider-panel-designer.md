@@ -1,6 +1,7 @@
 {
     "title":"Glider Panel Designer",
     "image":"/img/projects/glider-panel-designer/rear.png",
+    "app":"https://glider-panel-designer.neale.dev/",
     "link":"https://github.com/nealedj/glider-panel-designer",
     "description":"I spent a few hours with Claude making a tool to try out different instrument layouts for my PIK 20D.",
     "tags":["TypeScript", "React", "Vite", "SVG", "Playwright", "Python"],

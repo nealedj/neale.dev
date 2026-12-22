@@ -16,6 +16,7 @@
     <div>
       <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      {{ partial "project-links.html" . }}
     </div>
   </li>
   {{ end }}

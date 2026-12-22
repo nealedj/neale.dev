@@ -1,0 +1,7 @@
+{{- /* Live app button and source link, from the `app` and `link` front matter. */ -}}
+{{- if or .Params.app .Params.link -}}
+<div class="project-links">
+  {{ with .Params.app }}<a class="btn-primary" href="{{ . }}" aria-label="Open the app: {{ $.Title }}">Open the app {{ partial "icon.html" (dict "name" "arrow-up-right") }}</a>{{ end }}
+  {{ with .Params.link }}<a href="{{ . }}" aria-label="Source on GitHub: {{ $.Title }}">Source on GitHub</a>{{ end }}
+</div>
+{{- end -}}

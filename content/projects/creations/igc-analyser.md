@@ -1,5 +1,6 @@
 {
     "title":"IGC Flight Log Analyser",
+    "app":"https://igc.neale.dev/",
     "link":"https://github.com/nealedj/igc-analyser",
     "description":"Open a flight log to see how much time you spent circling and how each climb went, one turn at a time.",
     "tags":["TypeScript", "Vite", "SVG"],

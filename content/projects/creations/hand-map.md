@@ -1,5 +1,6 @@
 {
     "title":"Hand Map",
+    "app":"https://hand-annotator.neale.dev/",
     "link":"https://github.com/nealedj/hand-annotator",
     "description":"Hand therapists can mark up a diagram and save a copy for a patient's notes. Closing the tab clears the marks.",
     "tags":["TypeScript", "Vite", "SVG", "Playwright"],

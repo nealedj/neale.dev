@@ -37,8 +37,9 @@ There is no theme submodule. All layouts are custom:
 - `layouts/index.html` — standalone homepage (does not use baseof)
 - `layouts/aviation/list.html` — standalone aviation page (does not use baseof)
 - `layouts/_default/baseof.html` — base shell for secondary pages (gallery, posters, projects, colophon)
-- `layouts/_default/single.html` — project pages: header shows front-matter `description`, `tags` (pills) and `link` (source button)
+- `layouts/_default/single.html` — project pages: header shows the project links
 - `layouts/_default/list.html` — section listings as a card grid
+- `layouts/partials/project-links.html` — "Open the app" button (front matter `app`, the live site URL) and source link (`link`); used by project pages and the project list. Every project should set `app`
 - `layouts/partials/head.html` — font preloads, stylesheet, favicon (used by every page)
 - `layouts/partials/nav.html` — floating top nav used by every page; section links are `/#id`
 - `layouts/partials/footer.html` — footer link columns (also loads `js/nav.js`)

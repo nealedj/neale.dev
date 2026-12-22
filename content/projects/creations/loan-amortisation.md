@@ -1,5 +1,6 @@
 {
     "title":"Loan Amortisation Calculator",
+    "app":"https://nealedj.github.io/loan-amortisation-rust/",
     "link":"https://github.com/nealedj/loan-amortisation-rust",
     "image":"/img/loan-amortisation-snip.png",
     "description":"I used a loan repayment calculator to learn how to compile Rust to WebAssembly.",
