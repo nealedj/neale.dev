@@ -1,5 +1,6 @@
 {
     "title":"Glider Polar Visualiser",
+    "app":"https://polars.neale.dev/",
     "link":"https://github.com/nealedj/polar-visualiser",
     "description":"Compare two gliders or see how carrying water ballast changes the speed to fly between thermals.",
     "tags":["JavaScript", "Canvas API"],

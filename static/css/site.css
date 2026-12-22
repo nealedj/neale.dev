@@ -366,6 +366,21 @@ a:hover { text-decoration-color: currentColor; }
   .project-list img { width: 55%; }
 }
 
+/* Live app button and source link */
+.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; font-size: var(--text-body-sm); }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: var(--radius-buttons);
+  font-weight: 500;
+  text-decoration: none;
+}
+.btn-primary .icon { width: 16px; height: 16px; }
+
 /* Prose column with full-bleed escapes for embeds and galleries */
 .page-body {
   display: grid;

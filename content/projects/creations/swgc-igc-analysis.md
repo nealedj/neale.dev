@@ -1,14 +1,15 @@
 {
     "title":"SWGC Flight Track Analysis",
+    "app":"https://gordon.neale.dev/",
     "link":"https://github.com/nealedj/swgc-igc-analysis",
     "description":"Where do we fly on the approach to Usk? A map of a season's flying at South Wales Gliding Club.",
     "tags":["TypeScript", "React", "deck.gl", "MapLibre", "SQLite"],
     "featured":true
 }
 
-I wanted to see where we actually fly on the circuit and approach at Usk. South Wales Gliding Club keeps its flight logs in [gliding.app](https://gliding.app), so I put a season's worth of tracks on one map.
+I wanted to see where we actually fly on the circuit and approach at Usk. South Wales Gliding Club keeps its flight logs in [gliding.app](https://gliding.app), so I put a season's worth of tracks on one map. You can explore it at [gordon.neale.dev](https://gordon.neale.dev/).
 
-The app isn't public. Flight tracks linked to named pilots are personal data, so the club's copy sits behind a login. The demo below covers the 2026 season, with pilot names anonymised.
+Flight tracks linked to named pilots are personal data, so the public site shows a code in place of each pilot's name. The demo below covers the 2026 season.
 
 {{< video src="/video/swgc-demo.webm" >}}
 
